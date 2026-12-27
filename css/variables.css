@@ -1,0 +1,91 @@
+@font-face {
+  font-family: "Heebo";
+  src: url("../assets/fonts/Heebo-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette */
+  --bg: #101114;
+  --bg-subtle: #14161a;
+  --surface: #1a1c21;
+  --surface-elevated: #24272e;
+  --surface-hover: #2c3039;
+  --border: #2e323b;
+  --border-strong: #3d424e;
+
+  /* Brand & Accents */
+  --accent: #ffd84d;
+  --accent-hover: #ffe273;
+  --accent-muted: rgba(255, 216, 77, 0.14);
+  --accent-text: #14120c;
+  --secondary-accent: #ff8a65;
+  --violet-accent: #a78bfa;
+
+  /* Text */
+  --text-primary: #f7f5ee;
+  --text-secondary: #a5a7b0;
+  --text-muted: #727683;
+
+  /* Semantic */
+  --success: #65d6a3;
+  --success-bg: rgba(101, 214, 163, 0.14);
+  --error: #ff7070;
+  --error-bg: rgba(255, 112, 112, 0.14);
+  --warning: #ffb84d;
+  --warning-bg: rgba(255, 184, 77, 0.14);
+
+  /* Typography */
+  --font-sans: "Heebo", "Assistant", "Rubik", "Segoe UI", "Arial Hebrew", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.56);
+
+  /* Teleprompter dynamic user-controlled variables */
+  --tp-font-size: 44px;
+  --tp-line-height: 1.55;
+  --tp-max-width: 920px;
+  --tp-highlight: #ffd84d;
+  --tp-highlight-bg: rgba(255, 216, 77, 0.16);
+  --tp-read-opacity: 0.38;
+  --tp-reading-anchor: 35%;
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}
+
+html.reduced-motion {
+  --dur-fast: 0ms;
+  --dur-med: 0ms;
+}

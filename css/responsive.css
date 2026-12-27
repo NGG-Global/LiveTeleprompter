@@ -1,0 +1,175 @@
+/* Responsive Breakpoints:
+   - TV / Large Desktop: >= 1440px
+   - Laptop / Desktop: 1024px - 1439px
+   - Tablet (Landscape & Portrait): 768px - 1023px
+   - Mobile: <= 767px (tested down to 390x844)
+*/
+
+@media (max-width: 1024px) {
+  .home-header {
+    padding: 14px var(--space-4);
+  }
+
+  .home-main {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .tp-hud-top {
+    top: 10px;
+    right: 12px;
+    left: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.32rem;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .home-main {
+    padding: 18px 14px 36px;
+    gap: 16px;
+  }
+
+  .hero-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mode-selector {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .editor-top-bar {
+    padding: 12px 14px;
+  }
+
+  .editor-textarea {
+    min-height: 260px;
+    padding: 16px;
+    font-size: 1.05rem;
+  }
+
+  .action-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .action-bar .btn-primary {
+    width: 100%;
+  }
+
+  .action-bar-secondary {
+    justify-content: space-between;
+  }
+
+  .action-bar-secondary .btn {
+    flex: 1 1 auto;
+    font-size: 0.86rem;
+    padding: 0 12px;
+  }
+
+  .tp-viewport {
+    padding: 0 16px;
+  }
+
+  .tp-paragraph {
+    font-size: min(var(--tp-font-size, 44px), 34px);
+  }
+
+  .tp-controls-wrap {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+  }
+
+  .tp-controls-wrap.is-dimmed {
+    transform: translateY(6px);
+  }
+
+  .tp-controls-wrap:hover,
+  .tp-controls-wrap:focus-within {
+    transform: translateY(0);
+  }
+
+  .tp-controls-bar {
+    padding: 6px 8px;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tp-ctrl-sep {
+    display: none;
+  }
+
+  .tp-ctrl-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+  }
+
+  .tp-ctrl-label {
+    display: none;
+  }
+
+  .debug-toggle-fab {
+    bottom: 112px;
+    left: 12px;
+  }
+
+  .game-gate-card {
+    padding: 18px 16px;
+  }
+
+  .results-screen {
+    padding: 24px 18px;
+  }
+
+  .modal-panel {
+    max-height: 92dvh;
+    border-radius: var(--radius-md);
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .form-control {
+    justify-content: space-between;
+  }
+
+  .library-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .library-item-actions {
+    justify-content: flex-end;
+  }
+
+  .scoreboard-compact {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-main {
+    max-width: 1180px;
+  }
+}

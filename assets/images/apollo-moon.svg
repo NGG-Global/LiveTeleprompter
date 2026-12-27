@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="איור נחיתה על הירח">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#232838"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </radialGradient>
+    <radialGradient id="earth" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#7AD3FF"/>
+      <stop offset="65%" stop-color="#2E6CB8"/>
+      <stop offset="100%" stop-color="#173056"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="280" rx="16" fill="url(#sky)"/>
+  <g fill="#F7F5EE" opacity="0.7">
+    <circle cx="72" cy="48" r="1.5"/>
+    <circle cx="145" cy="92" r="1"/>
+    <circle cx="218" cy="36" r="2"/>
+    <circle cx="310" cy="64" r="1.2"/>
+    <circle cx="485" cy="42" r="1.8"/>
+    <circle cx="560" cy="84" r="1.2"/>
+    <circle cx="595" cy="142" r="1.5"/>
+    <circle cx="96" cy="138" r="1.3"/>
+  </g>
+  <circle cx="122" cy="78" r="28" fill="url(#earth)"/>
+  <path d="M108 66c8-4 18-1 22 6 3 6-4 10-8 14-5 4-15 3-17-3-2-5-2-14 3-17z" fill="#65D6A3" opacity="0.72"/>
+  <path d="M0 218 Q180 182 340 202 T640 210 L640 280 L0 280 Z" fill="#2A2E38"/>
+  <ellipse cx="165" cy="236" rx="44" ry="11" fill="#1C1F26"/>
+  <ellipse cx="475" cy="244" rx="58" ry="13" fill="#1C1F26"/>
+  <ellipse cx="330" cy="224" rx="26" ry="7" fill="#1F232B"/>
+  <g transform="translate(310, 128)">
+    <line x1="-26" y1="68" x2="-42" y2="92" stroke="#FFD84D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="26" y1="68" x2="42" y2="92" stroke="#FFD84D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="68" x2="0" y2="94" stroke="#FFD84D" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-48" y="90" width="12" height="4" rx="2" fill="#FFD84D"/>
+    <rect x="36" y="90" width="12" height="4" rx="2" fill="#FFD84D"/>
+    <rect x="-6" y="92" width="12" height="4" rx="2" fill="#FFD84D"/>
+    <polygon points="-28,68 28,68 20,40 -20,40" fill="#FFD84D"/>
+    <polygon points="-20,40 20,40 16,10 -16,10" fill="#E6E2D5"/>
+    <rect x="-9" y="18" width="18" height="12" rx="3" fill="#1A1C21"/>
+    <circle cx="0" cy="4" r="4" fill="#FFD84D"/>
+  </g>
+</svg>

@@ -1,0 +1,340 @@
+/* Game Mode Interactive Blocks inside Teleprompter Stage */
+.game-gate-card {
+  margin: 36px 0 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.game-gate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.game-gate-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-question-text {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+/* Pause Gate */
+.game-pause-card {
+  margin: 28px 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-right: 4px solid var(--violet-accent);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.game-pause-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Hints Box */
+.game-hints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-hint-box {
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #e4dcff;
+  animation: fadeIn var(--dur-med) var(--ease-out);
+}
+
+.game-hint-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--violet-accent);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* Revealed Answer Box (ONLY inserted into DOM after explicit reveal!) */
+.game-answer-box {
+  background: var(--success-bg);
+  border: 1px solid rgba(101, 214, 163, 0.45);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  animation: slideUp var(--dur-med) var(--ease-out);
+}
+
+.game-answer-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--success);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.game-answer-text {
+  font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Timer Widget */
+.game-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.game-timer-display {
+  font-size: 1.55rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  min-width: 72px;
+}
+
+.game-timer-display.is-urgent {
+  color: var(--error);
+}
+
+.game-timer-display.is-finished {
+  color: var(--error);
+}
+
+.game-timer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Question Action Buttons */
+.game-gate-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Score Allocation Panel inside Revealed Answer */
+.game-award-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-award-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-award-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.game-award-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.player-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.player-award-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.player-award-chip .award-delta {
+  font-size: 0.8rem;
+  color: var(--success);
+  font-weight: 800;
+}
+
+/* Compact Floating Scoreboard (top-left, unobtrusive) */
+.scoreboard-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: rgba(26, 28, 33, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.score-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.score-chip-val {
+  color: var(--accent);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Round Complete Bar */
+.game-round-footer {
+  margin: 32px 0 110px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Final Results Screen */
+.results-screen {
+  margin: 24px auto 120px;
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  text-align: center;
+}
+
+.results-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  font-weight: 900;
+}
+
+.results-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.results-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: right;
+}
+
+.standing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.standing-row.is-winner {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+.standing-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.standing-rank {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.standing-row.is-winner .standing-rank {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.standing-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.standing-points {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
