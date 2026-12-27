@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>חורים — טלפרומפטר קולי חכם ומשחק טריוויה</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/editor.css">
+  <link rel="stylesheet" href="./css/teleprompter.css">
+  <link rel="stylesheet" href="./css/game.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <!-- HOME / EDITOR VIEW -->
+  <div id="view-home" class="app-view">
+    <header class="home-header">
+      <div class="brand" aria-label="חורים">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#FFD84D"></rect>
+          <circle cx="24" cy="32" r="10" fill="#101114"></circle>
+          <circle cx="44" cy="24" r="6" fill="#101114"></circle>
+          <circle cx="43" cy="42" r="4.5" fill="#101114"></circle>
+        </svg>
+        <span class="brand-wordmark">חורים</span>
+        <span class="brand-tag">טלפרומפטר קולי וטריוויה</span>
+      </div>
+
+      <nav class="home-nav-actions" aria-label="ניווט ראשי">
+        <button id="btn-open-library" type="button" class="btn btn-secondary btn-sm">
+          <span class="icon-slot" data-icon="library"></span>
+          <span>ספרייה</span>
+        </button>
+        <button id="btn-open-settings-header" type="button" class="btn btn-ghost btn-sm">
+          <span class="icon-slot" data-icon="settings"></span>
+          <span>הגדרות</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="home-main">
+      <div id="compat-banner" class="compat-banner" hidden>
+        <span>הדפדפן הנוכחי אינו תומך בזיהוי דיבור מובנה (Web Speech API). עדיין ניתן להשתמש במלוא האפליקציה במצב ידני או בגלילה קבועה, או לפתוח ב-Chrome להאזנה קולית.</span>
+      </div>
+
+      <section class="hero-bar">
+        <div>
+          <h1 class="hero-heading">מה קוראים היום?</h1>
+          <p class="hero-sub">הדביקו תסריט או חידון חברתי, לחצו הפעלה, והטלפרומפטר יתקדם בקצב הקריאה שלכם ויעצור כשצוחקים ומדברים.</p>
+        </div>
+
+        <div class="mode-selector" role="group" aria-label="בחירת מצב פעולה">
+          <button type="button" class="mode-btn is-active" data-mode-btn="teleprompter" aria-pressed="true">
+            <span class="icon-slot" data-icon="teleprompter"></span>
+            <span>טלפרומפטר</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode-btn="game" aria-pressed="false">
+            <span class="icon-slot" data-icon="game"></span>
+            <span>משחק</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="game-mode-strip" class="game-mode-strip" hidden aria-label="הגדרות מהירות למצב משחק">
+        <div class="game-mode-strip-info">
+          <span class="game-mode-strip-title">מצב משחק טריוויה חברתי</span>
+          <span class="game-mode-strip-desc">שאלות נעולות, תשובות מוסתרות, רמזים, טיימר וניקוד אופציונלי לקבוצה מול מסך משותף.</span>
+        </div>
+        <div class="game-mode-strip-actions">
+          <label class="form-control" style="cursor:pointer;">
+            <span style="font-size:0.88rem; font-weight:700;">ניקוד</span>
+            <span class="toggle">
+              <input id="quick-scoring-toggle" type="checkbox">
+              <span class="toggle-track"></span>
+            </span>
+          </label>
+          <button id="btn-quick-players" type="button" class="btn btn-secondary btn-sm">
+            <span class="icon-slot" data-icon="users"></span>
+            <span>משתתפים</span>
+          </button>
+          <button id="btn-syntax-guide" type="button" class="btn btn-secondary btn-sm">
+            <span class="icon-slot" data-icon="help"></span>
+            <span>מדריך פורמט משחק</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="editor-shell" aria-label="עורך תסריט">
+        <div class="editor-top-bar">
+          <label for="script-title-input" class="sr-only">כותרת התסריט</label>
+          <input
+            id="script-title-input"
+            type="text"
+            class="script-title-input"
+            placeholder="כותרת התסריט (אופציונלי)..."
+            autocomplete="off"
+          >
+          <div class="editor-quick-tools">
+            <button id="btn-export-script" type="button" class="btn btn-ghost btn-sm" title="ייצוא לקובץ">
+              <span class="icon-slot" data-icon="download"></span>
+              <span>ייצוא</span>
+            </button>
+            <button id="btn-clear-editor" type="button" class="btn btn-ghost btn-sm" title="ניקוי העורך">
+              <span class="icon-slot" data-icon="trash"></span>
+              <span>ניקוי</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-textarea-wrap">
+          <label for="script-editor-textarea" class="sr-only">תוכן התסריט</label>
+          <textarea
+            id="script-editor-textarea"
+            class="editor-textarea"
+            placeholder="הדביקו כאן את הטקסט שלכם..."
+            spellcheck="false"
+            dir="rtl"
+          ></textarea>
+        </div>
+
+        <div id="editor-validation" class="editor-validation" hidden role="alert"></div>
+
+        <div class="editor-footer">
+          <div class="editor-stats">
+            <span class="editor-stat"><strong id="stat-words">0</strong> מילים</span>
+            <span class="editor-stat">זמן קריאה משוער: <strong id="stat-duration">0 דק׳</strong></span>
+            <span id="stat-questions-wrap" class="editor-stat" hidden><strong id="stat-questions">0</strong> שאלות</span>
+          </div>
+          <span id="draft-status" class="draft-status"></span>
+        </div>
+      </section>
+
+      <section class="action-bar" aria-label="פעולות תסריט">
+        <div class="action-bar-secondary">
+          <div class="example-menu-wrap">
+            <button
+              id="btn-load-example"
+              type="button"
+              class="btn btn-secondary"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="icon-slot" data-icon="sparkles"></span>
+              <span>טעינת דוגמה</span>
+            </button>
+            <div id="example-dropdown" class="example-dropdown" hidden></div>
+          </div>
+
+          <button id="btn-import-file" type="button" class="btn btn-secondary">
+            <span class="icon-slot" data-icon="upload"></span>
+            <span>ייבוא קובץ</span>
+          </button>
+          <input id="import-file-input" type="file" accept=".txt,.md,.markdown" hidden>
+
+          <button id="btn-save-library" type="button" class="btn btn-secondary">
+            <span class="icon-slot" data-icon="save"></span>
+            <span>שמירה בספרייה</span>
+          </button>
+
+          <button id="btn-open-settings" type="button" class="btn btn-secondary">
+            <span class="icon-slot" data-icon="settings"></span>
+            <span>הגדרות</span>
+          </button>
+        </div>
+
+        <button id="btn-start-playback" type="button" class="btn btn-primary" disabled>
+          <span class="icon-slot" data-icon="play"></span>
+          <span>בואו נתחיל</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- TELEPROMPTER & GAME PLAYER VIEW -->
+  <div id="view-player" class="app-view tp-view is-hidden" aria-label="מסך הקראה">
+    <div id="tp-progress-track" class="tp-progress-track" aria-hidden="true">
+      <div id="tp-progress-fill" class="tp-progress-fill"></div>
+    </div>
+
+    <header class="tp-hud-top">
+      <div class="tp-status-group">
+        <div id="tp-status-pill" class="tp-status-pill" data-status="paused" role="status" aria-live="polite">
+          <span class="tp-status-dot"></span>
+          <span id="tp-status-text">בהשהיה</span>
+        </div>
+        <div id="tp-round-badge" class="tp-round-badge" hidden></div>
+      </div>
+
+      <div id="tp-scoreboard" class="scoreboard-compact" hidden aria-label="לוח ניקוד"></div>
+    </header>
+
+    <div id="tp-error-banner" class="tp-banner" hidden role="alert">
+      <span id="tp-error-text"></span>
+      <button id="tp-error-close" type="button" class="btn btn-ghost btn-sm">סגירה</button>
+    </div>
+
+    <div class="tp-anchor-guide" aria-hidden="true"></div>
+
+    <main id="tp-viewport" class="tp-viewport" tabindex="0">
+      <div id="tp-stage" class="tp-content-stage"></div>
+    </main>
+
+    <div id="tp-controls-wrap" class="tp-controls-wrap">
+      <div class="tp-controls-bar" role="toolbar" aria-label="פקדי טלפרומפטר">
+        <button id="ctrl-play-pause" type="button" class="tp-ctrl-btn is-primary" title="הפעלה / השהיה (רווח)" aria-label="הפעלה או השהיה">
+          <span id="ctrl-play-icon" class="icon-slot" data-icon="play"></span>
+          <span id="ctrl-play-label" class="tp-ctrl-label">הפעלה</span>
+        </button>
+
+        <button id="ctrl-mic" type="button" class="tp-ctrl-btn" title="מיקרופון פעיל/כבוי (M)" aria-label="הפעלה או כיבוי מיקרופון">
+          <span id="ctrl-mic-icon" class="icon-slot" data-icon="micOff"></span>
+          <span class="tp-ctrl-label">מיקרופון</span>
+        </button>
+
+        <button id="ctrl-autoscroll" type="button" class="tp-ctrl-btn" title="גלילה אוטומטית בקצב קבוע (מצב ידני)" aria-label="גלילה קבועה">
+          <span class="icon-slot" data-icon="autoScroll"></span>
+          <span class="tp-ctrl-label">גלילה קבועה</span>
+        </button>
+
+        <div id="ctrl-speed-wrap" class="tp-manual-speed" hidden>
+          <span>מהירות</span>
+          <input id="ctrl-speed-range" type="range" min="15" max="150" step="5" value="48" aria-label="מהירות גלילה ידנית">
+        </div>
+
+        <span class="tp-ctrl-sep" aria-hidden="true"></span>
+
+        <button id="ctrl-prev-para" type="button" class="tp-ctrl-btn" title="פסקה קודמת" aria-label="פסקה קודמת">
+          <span class="icon-slot" data-icon="chevronsUp"></span>
+        </button>
+        <button id="ctrl-prev-sent" type="button" class="tp-ctrl-btn" title="משפט קודם (חץ למעלה)" aria-label="משפט קודם">
+          <span class="icon-slot" data-icon="chevronUp"></span>
+        </button>
+        <button id="ctrl-next-sent" type="button" class="tp-ctrl-btn" title="משפט הבא (חץ למטה)" aria-label="משפט הבא">
+          <span class="icon-slot" data-icon="chevronDown"></span>
+        </button>
+        <button id="ctrl-next-para" type="button" class="tp-ctrl-btn" title="פסקה הבאה" aria-label="פסקה הבאה">
+          <span class="icon-slot" data-icon="chevronsDown"></span>
+        </button>
+        <button id="ctrl-restart" type="button" class="tp-ctrl-btn" title="התחלה מחדש" aria-label="התחלה מחדש">
+          <span class="icon-slot" data-icon="restart"></span>
+        </button>
+
+        <span class="tp-ctrl-sep" aria-hidden="true"></span>
+
+        <button id="ctrl-font-dec" type="button" class="tp-ctrl-btn" title="הקטנת גופן (-)" aria-label="הקטנת גופן">
+          <span class="icon-slot" data-icon="minus"></span>
+        </button>
+        <button id="ctrl-font-inc" type="button" class="tp-ctrl-btn" title="הגדלת גופן (+)" aria-label="הגדלת גופן">
+          <span class="icon-slot" data-icon="plus"></span>
+        </button>
+
+        <span class="tp-ctrl-sep" aria-hidden="true"></span>
+
+        <button id="ctrl-fullscreen" type="button" class="tp-ctrl-btn" title="מסך מלא (F)" aria-label="מסך מלא">
+          <span class="icon-slot" data-icon="fullscreen"></span>
+        </button>
+        <button id="ctrl-settings" type="button" class="tp-ctrl-btn" title="הגדרות" aria-label="הגדרות">
+          <span class="icon-slot" data-icon="settings"></span>
+        </button>
+        <button id="ctrl-exit" type="button" class="tp-ctrl-btn is-danger" title="יציאה לעורך" aria-label="יציאה לעורך">
+          <span class="icon-slot" data-icon="exit"></span>
+          <span class="tp-ctrl-label">יציאה</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
